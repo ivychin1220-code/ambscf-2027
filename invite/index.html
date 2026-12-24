@@ -308,7 +308,6 @@ async function init() {
     const j = await res.json();
     if (j.ok && j.guest) {
       guest = j.guest; $('#who').hidden = true;
-      if (j.reply) { fill(j.reply); showDone(j.reply, false); }
     } else if (j.error === 'not_found') {
       id = ''; /* 名單裡找不到此編號：改成一般表單，請對方自填姓名 */
     }
