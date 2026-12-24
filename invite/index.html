@@ -207,14 +207,6 @@ $('#calLink').href = 'https://calendar.google.com/calendar/render?action=TEMPLAT
 if (CONFIG.DEADLINE) $('#deadline').textContent = '敬請於 ' + CONFIG.DEADLINE + ' 前回覆，點選下方按鈕即可';
 if (demo) $('#demoTag').hidden = false;
 
-function setDear(g) {
-  const d = $('#dear'); d.textContent = '';
-  d.append((g.name || '') + (g.title ? ' ' + g.title : '') + ' 鈞鑒');
-  const s = document.createElement('small');
-  s.textContent = g.org ? g.org : '誠摯邀請您蒞臨';
-  d.append(s);
-}
-
 function choose(st) {
   status = st;
   document.querySelectorAll('.choice button').forEach(b => b.setAttribute('aria-pressed', b.dataset.status === st));
@@ -315,7 +307,7 @@ async function init() {
     const res = await fetch(CONFIG.SCRIPT_URL + '?action=guest&id=' + encodeURIComponent(id));
     const j = await res.json();
     if (j.ok && j.guest) {
-      guest = j.guest; setDear(guest); $('#who').hidden = true;
+      guest = j.guest; $('#who').hidden = true;
       if (j.reply) { fill(j.reply); showDone(j.reply, false); }
     } else if (j.error === 'not_found') {
       id = ''; /* 名單裡找不到此編號：改成一般表單，請對方自填姓名 */
